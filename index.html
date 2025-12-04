@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- 1. 網頁標題 (Title)：最重要，要包含店名和關鍵字 -->
+    <title>阿嬤古早味肉圓 | 台北必吃傳統美食 | 手工脆皮肉圓推薦</title>
+
+    <!-- 2. 網頁描述 (Description)：搜尋結果標題下方的那兩行小字 -->
+    <meta name="description" content="位於台北市中正區的阿嬤古早味肉圓，傳承六十年的手工好味道。招牌脆皮肉圓、清蒸肉圓搭配獨門醬汁，是在地人推薦的必吃銅板美食。提供外帶與內用服務。">
+
+    <!-- 3. 關鍵字 (Keywords)：雖然現在 Google 較少看重此項，但放了無妨 -->
+    <meta name="keywords" content="肉圓, 脆皮肉圓, 台北美食, 銅板小吃, 古早味, 阿嬤肉圓, 中正區美食">
+
+    <!-- 4. Open Graph (OG) 標籤：讓你在 FB/LINE 分享連結時，會顯示漂亮的縮圖和標題 -->
+    <meta property="og:title" content="阿嬤古早味肉圓 | 傳承一甲子的好味道">
+    <meta property="og:description" content="每日手工現做，皮Q餡多。快來品嚐記憶中的古早味！">
+    <meta property="og:image" content="https://你的帳號.github.io/你的專案/圖片連結.jpg"> <!-- 記得換成你的肉圓圖片網址 -->
+    <meta property="og:url" content="https://你的帳號.github.io/你的專案/">
+    <meta property="og:type" content="website">
+
+    <!-- 引入 Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet">
+    <!-- 引入 Font Awesome 圖示庫 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* --- CSS 變數設定 --- */
+        :root {
+            --primary-color: #D9534F; /* 肉圓紅醬色 */
+            --secondary-color: #F0AD4E; /* 炸皮金黃色 */
+            --bg-color: #FDFBF7; /* 米白色背景 */
+            --text-color: #333333;
+            --light-text: #666666;
+            --white: #ffffff;
+            --spacing-unit: 1rem;
+        }
+
+        /* --- 全局設定 --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Noto Serif TC', serif;
+            font-weight: 700;
+        }
+
+        /* --- 導覽列 --- */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 0 5%;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+            .nav-links a {
+                font-weight: 500;
+                transition: color 0.3s;
+            }
+
+                .nav-links a:hover {
+                    color: var(--primary-color);
+                }
+
+        .burger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        /* --- Hero 區塊 (首頁大圖) --- */
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1594967389477-94a08bb8746c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80'); /* 使用類似肉圓或台灣小吃的意象圖 */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 1rem;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            transition: background 0.3s;
+        }
+
+            .cta-button:hover {
+                background-color: #c9302c;
+            }
+
+        /* --- 通用區塊設定 --- */
+        section {
+            padding: 4rem 5%;
+            scroll-margin-top: 70px; /* 避免錨點被 header 遮擋 */
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            color: var(--primary-color);
+            position: relative;
+        }
+
+            .section-title::after {
+                content: '';
+                display: block;
+                width: 60px;
+                height: 3px;
+                background-color: var(--secondary-color);
+                margin: 10px auto 0;
+            }
+
+        /* --- 菜單區塊 --- */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-item {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+            .menu-item:hover {
+                transform: translateY(-5px);
+            }
+
+        .menu-img {
+            width: 100%;
+            height: 200px;
+            background-color: #ddd;
+            object-fit: cover;
+        }
+
+        .menu-info {
+            padding: 1.5rem;
+        }
+
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-name {
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .menu-price {
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .menu-desc {
+            color: var(--light-text);
+            font-size: 0.9rem;
+        }
+
+        /* --- 資訊區塊 (營業時間與聯絡) --- */
+        .info-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: space-around;
+        }
+
+        .info-box {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+
+            .info-box i {
+                font-size: 2rem;
+                color: var(--secondary-color);
+                margin-bottom: 1rem;
+            }
+
+            .info-box h3 {
+                margin-bottom: 1rem;
+            }
+
+        .info-list {
+            text-align: left;
+            display: inline-block;
+        }
+
+            .info-list li {
+                margin-bottom: 0.5rem;
+            }
+
+        /* 聯絡按鈕群組 */
+        .contact-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .contact-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--text-color);
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+            .contact-btn i {
+                font-size: 1.8rem;
+                color: var(--primary-color);
+                margin-bottom: 0.5rem;
+                background: #fff0f0;
+                width: 50px;
+                height: 50px;
+                line-height: 50px;
+                border-radius: 50%;
+                text-align: center;
+            }
+
+            .contact-btn:hover {
+                color: var(--primary-color);
+            }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #333;
+            color: #ddd;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        /* --- RWD 響應式設定 --- */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: absolute;
+                right: 0px;
+                top: 70px;
+                background-color: var(--white);
+                flex-direction: column;
+                width: 100%;
+                text-align: center;
+                gap: 0;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease;
+                box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            }
+
+                .nav-links.active {
+                    max-height: 300px;
+                }
+
+                .nav-links a {
+                    padding: 1.5rem 0;
+                    display: block;
+                    border-bottom: 1px solid #eee;
+                }
+
+            .burger {
+                display: block;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .info-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 導覽列 -->
+    <header>
+        <nav>
+            <div class="logo">阿嬤古早味肉圓</div>
+            <ul class="nav-links">
+                <li><a href="#about" onclick="toggleMenu()">關於我們</a></li>
+                <li><a href="#menu" onclick="toggleMenu()">美味菜單</a></li>
+                <li><a href="#info" onclick="toggleMenu()">營業資訊</a></li>
+            </ul>
+            <div class="burger" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <!-- 首頁大圖 -->
+    <div class="hero" id="home">
+        <div class="hero-content">
+            <h1>堅持手工，傳承一甲子</h1>
+            <p>皮Q餡多，獨門醬汁，記憶中的好味道</p>
+            <a href="#menu" class="cta-button">查看菜單</a>
+        </div>
+    </div>
+
+    <!-- 關於我們 -->
+    <section id="about">
+        <h2 class="section-title">關於我們</h2>
+        <div style="max-width: 800px; margin: 0 auto; text-align: center; line-height: 2;">
+            <p>
+                「阿嬤古早味肉圓」創立於民國 50 年，
+                從一個小小的路邊攤車開始，堅持每天清晨手工現做。
+                選用上等後腿肉與脆口筍丁，搭配先蒸後炸的獨特工法，
+                外皮軟Q彈牙，內餡飽滿多汁。
+                這份單純的美味，是我們對每一位顧客最誠摯的承諾。
+            </p>
+        </div>
+    </section>
+
+    <!-- 菜單介紹 -->
+    <section id="menu" style="background-color: #f4f4f4;">
+        <h2 class="section-title">美味菜單</h2>
+        <div class="menu-grid">
+            <!-- 菜單品項 1 -->
+            <div class="menu-item">
+                <!-- 這裡使用 Lorem Picsum 作為示意圖，實際部署請換成肉圓照片 -->
+                <img src="https://images.unsplash.com/photo-1626105991188-d62117fb7976?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="招牌肉圓" class="menu-img">
+                <div class="menu-info">
+                    <div class="menu-header">
+                        <span class="menu-name">招牌脆皮肉圓</span>
+                        <span class="menu-price">$50</span>
+                    </div>
+                    <p class="menu-desc">每日現做，外皮酥脆內層軟Q，搭配獨門紅白醬。</p>
+                </div>
+            </div>
+            <!-- 菜單品項 2 -->
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1548943487-a2e4e43b485c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="清蒸肉圓" class="menu-img">
+                <div class="menu-info">
+                    <div class="menu-header">
+                        <span class="menu-name">清蒸鮮肉肉圓</span>
+                        <span class="menu-price">$50 (2粒)</span>
+                    </div>
+                    <p class="menu-desc">口感清爽不油膩，吃得出米漿香氣與鮮肉甜味。</p>
+                </div>
+            </div>
+            <!-- 菜單品項 3 -->
+            <div class="menu-item">
+                <img src="https://plus.unsplash.com/premium_photo-1694696602327-0b8109315354?q=80&w=500&auto=format&fit=crop" alt="貢丸湯" class="menu-img">
+                <div class="menu-info">
+                    <div class="menu-header">
+                        <span class="menu-name">香菇貢丸湯</span>
+                        <span class="menu-price">$35</span>
+                    </div>
+                    <p class="menu-desc">使用新竹手工貢丸，湯頭以大骨慢火熬製。</p>
+                </div>
+            </div>
+            <!-- 菜單品項 4 -->
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1543826173-70651703c5a4?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="四神湯" class="menu-img">
+                <div class="menu-info">
+                    <div class="menu-header">
+                        <span class="menu-name">養生四神湯</span>
+                        <span class="menu-price">$45</span>
+                    </div>
+                    <p class="menu-desc">真材實料薏仁、蓮子、豬腸，溫潤順口。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 營業資訊與聯絡 -->
+    <section id="info">
+        <h2 class="section-title">營業資訊</h2>
+        <div class="info-container">
+            
+            <!-- 營業時間 -->
+            <div class="info-box">
+                <i class="far fa-clock"></i>
+                <h3>營業時間</h3>
+                <ul class="info-list">
+                    <li><strong>週一至週五：</strong> 10:30 - 20:00</li>
+                    <li><strong>週六、週日：</strong> 10:00 - 21:00</li>
+                    <li style="color: var(--primary-color); margin-top: 10px;"><strong>公休日：</strong> 每週二</li>
+                    <li style="font-size: 0.9rem; color: #666;">(售完提早打烊)</li>
+                </ul>
+            </div>
+
+            <!-- 聯絡方式 -->
+            <div class="info-box">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3>來找我們</h3>
+                <p style="margin-bottom: 1.5rem;">台北市中正區美味路88號 (示意地址)</p>
+                
+                <div class="contact-actions">
+                    <!-- Google Map 連結 -->
+                    <a href="https://www.google.com/maps/search/?api=1&query=台北市中正區美味路88號" target="_blank" class="contact-btn">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <span>導航</span>
+                    </a>
+                    
+                    <!-- 電話連結 (手機點擊可直接撥號) -->
+                    <a href="tel:0212345678" class="contact-btn">
+                        <i class="fas fa-phone-alt"></i>
+                        <span>撥打</span>
+                    </a>
+
+                    <!-- FB 連結 -->
+                    <a href="https://www.facebook.com" target="_blank" class="contact-btn">
+                        <i class="fab fa-facebook-f"></i>
+                        <span>粉專</span>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2023 阿嬤古早味肉圓. All Rights Reserved.</p>
+        <div style="margin-top: 10px;">
+            <a href="#" style="margin: 0 10px;"><i class="fab fa-facebook"></i></a>
+            <a href="#" style="margin: 0 10px;"><i class="fab fa-instagram"></i></a>
+        </div>
+    </footer>
+
+    <script>
+        // 手機版選單切換功能
+        function toggleMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            // 如果螢幕寬度小於 768px (手機版)，才執行切換
+            if (window.innerWidth <= 768) {
+                navLinks.classList.toggle('active');
+            }
+        }
+    </script>
+
+</body>
+</html>
